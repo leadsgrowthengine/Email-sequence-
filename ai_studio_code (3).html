@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHERPANI — The Adventure Edit · 01 | Email Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       BROWSER EMAIL CLIENT MOCKUP CHROME (NOT COPIED INTO EMAIL HTML)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #EAE7DF;
+      --charcoal: #292820;
+      --olive: #777B68;
+      --beige: #D9D3C7;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #201F19;
+      color: var(--cream);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .mockup-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    /* Top Preview Control Bar */
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: #292820;
+      border: 1px solid rgba(217, 211, 199, 0.18);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(234, 231, 223, 0.24);
+    }
+
+    .window-dot--olive {
+      background-color: var(--olive);
+    }
+
+    .toolbar-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toolbar-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    .toolbar-subtitle {
+      font-size: 12px;
+      color: rgba(234, 231, 223, 0.65);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .viewport-toggle {
+      display: inline-flex;
+      background-color: #1D1C17;
+      border: 1px solid rgba(217, 211, 199, 0.16);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: rgba(234, 231, 223, 0.72);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      color: var(--cream);
+    }
+
+    .toggle-btn.is-active {
+      background-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(234, 231, 223, 0.28);
+      background-color: var(--cream);
+      color: var(--charcoal);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--beige);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn.is-copied {
+      background-color: var(--olive);
+      border-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    /* Realistic Email Client Window */
+    .inbox-frame {
+      background-color: #26251E;
+      border: 1px solid rgba(217, 211, 199, 0.16);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+    }
+
+    .inbox-meta {
+      background-color: #2D2C24;
+      border-bottom: 1px solid rgba(217, 211, 199, 0.14);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inbox-meta-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .inbox-subject {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.01em;
+    }
+
+    .inbox-sender {
+      font-size: 12px;
+      color: rgba(234, 231, 223, 0.68);
+    }
+
+    .inbox-sender strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .inbox-badge {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--beige);
+      background-color: rgba(119, 123, 104, 0.25);
+      border: 1px solid rgba(119, 123, 104, 0.5);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Viewport Stage */
+    .preview-stage {
+      background-color: #1A1914;
+      padding: 32px 16px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: padding 0.25s ease;
+    }
+
+    .email-viewport {
+      width: 100%;
+      max-width: 720px;
+      background-color: #D9D3C7;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+    }
+
+    /* Mobile Preview Mode (375px) */
+    .email-viewport.is-mobile {
+      max-width: 375px;
+      border-radius: 26px;
+      border: 8px solid #12110E;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       EMAIL CLIENT & BROWSER PREVIEW ENHANCEMENTS
+       ========================================================================== */
+    .email-cta-btn {
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease !important;
+    }
+
+    .email-cta-btn:hover {
+      background-color: #777B68 !important;
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(41, 40, 32, 0.16);
+    }
+
+    .email-cta-btn--light:hover {
+      background-color: #D9D3C7 !important;
+      color: #292820 !important;
+    }
+
+    .email-footer-link:hover {
+      color: #292820 !important;
+      text-decoration: underline !important;
+    }
+
+    .email-card-img-wrap img {
+      transition: transform 0.45s ease;
+    }
+
+    .email-product-card:hover .email-card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    /* Simulate @media (max-width: 620px) inside the 375px Mobile Preview toggle */
+    .email-viewport.is-mobile .email-container {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .email-viewport.is-mobile .mobile-stack {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .email-viewport.is-mobile .mobile-stack-gap {
+      padding-bottom: 20px !important;
+    }
+
+    .email-viewport.is-mobile .mobile-gutter-hide {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+    .email-viewport.is-mobile .mobile-pad {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+    }
+
+    .email-viewport.is-mobile .mobile-header-cell {
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      padding-bottom: 6px !important;
+    }
+
+    .email-viewport.is-mobile .mobile-hero-title {
+      font-size: 28px !important;
+      line-height: 34px !important;
+    }
+
+    .email-viewport.is-mobile .mobile-section-title {
+      font-size: 22px !important;
+      line-height: 28px !important;
+    }
+
+    .email-viewport.is-mobile .mobile-cta-full {
+      display: block !important;
+      width: 100% !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Real Media Queries for Responsive Browser & Mobile Email Clients */
+    @media only screen and (max-width: 620px) {
+      .preview-toolbar {
+        padding: 12px 14px;
+      }
+      .inbox-meta {
+        padding: 12px 16px;
+      }
+      .preview-stage {
+        padding: 16px 8px 24px;
+      }
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .mobile-stack {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      .mobile-stack-gap {
+        padding-bottom: 20px !important;
+      }
+      .mobile-gutter-hide {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      .mobile-pad {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      .mobile-header-cell {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding-bottom: 6px !important;
+      }
+      .mobile-hero-title {
+        font-size: 28px !important;
+        line-height: 34px !important;
+      }
+      .mobile-section-title {
+        font-size: 22px !important;
+        line-height: 28px !important;
+      }
+      .mobile-cta-full {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-shell">
+    <!-- Browser Email Mockup Toolbar -->
+    <header class="preview-toolbar">
+      <div class="toolbar-brand">
+        <div class="window-dots" aria-hidden="true">
+          <span class="window-dot"></span>
+          <span class="window-dot"></span>
+          <span class="window-dot window-dot--olive"></span>
+        </div>
+        <div class="toolbar-title-group">
+          <span class="toolbar-title">Sherpani · Welcome Email Campaign</span>
+          <span class="toolbar-subtitle">Concept: The Adventure Edit · 600px Table-Based HTML</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="viewport-toggle" role="group" aria-label="Email viewport preview">
+          <button
+            type="button"
+            class="toggle-btn is-active"
+            id="btn-desktop"
+            aria-pressed="true"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            Desktop
+          </button>
+          <button
+            type="button"
+            class="toggle-btn"
+            id="btn-mobile"
+            aria-pressed="false"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            Mobile
+          </button>
+        </div>
+
+        <button type="button" class="copy-btn" id="btn-copy-html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copy-btn-label">Copy HTML</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Inbox Mockup Frame -->
+    <main class="inbox-frame">
+      <div class="inbox-meta">
+        <div class="inbox-meta-left">
+          <div class="inbox-subject">Welcome to Sherpani — The Adventure Edit · 01</div>
+          <div class="inbox-sender">
+            From: <strong>Sherpani</strong> &lt;hello@sherpani.com&gt; &nbsp;·&nbsp; To: <strong>you@example.com</strong>
+          </div>
+        </div>
+        <span class="inbox-badge" id="viewport-badge">600px Desktop View</span>
+      </div>
+
+      <div class="preview-stage">
+        <div class="email-viewport" id="email-viewport">
+          <!-- ================================================================
+               EMAIL CONTENT ROOT (EXTRACTED CLEANLY BY COPY HTML)
+               ================================================================ -->
+          <div id="email-root">
+            <!-- Preheader Text (Hidden in Email Clients) -->
+            <div style="display:none; font-size:1px; color:#D9D3C7; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden;">
+              Carry your world differently. Discover The Three Picks inside The Adventure Edit · 01.
+            </div>
+
+            <!-- Outer Email Wrapper Table -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background-color:#D9D3C7; margin:0; padding:0; border-collapse:collapse;">
+              <tr>
+                <td align="center" style="padding:28px 12px 36px 12px;">
+                  <!-- 600px Email Container Table -->
+                  <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#EAE7DF; border-collapse:collapse; border:1px solid #C8C1B3;">
+
+                    <!-- SECTION 1: HEADER -->
+                    <tr>
+                      <td class="mobile-pad" style="padding:24px 32px 20px 32px; background-color:#EAE7DF; border-bottom:1px solid #D9D3C7;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                          <tr>
+                            <td class="mobile-header-cell" align="left" valign="middle" style="font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:26px; font-weight:600; letter-spacing:0.22em; color:#292820; line-height:30px; text-transform:uppercase;">
+                              <a href="https://sherpani.com" target="_blank" rel="noopener noreferrer" style="color:#292820; text-decoration:none;">SHERPANI</a>
+                            </td>
+                            <td class="mobile-header-cell" align="right" valign="middle" style="font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.18em; color:#777B68; line-height:16px; text-transform:uppercase;">
+                              THE ADVENTURE EDIT &middot; 01
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- SECTION 2: HERO -->
+                    <tr>
+                      <td style="padding:0; background-color:#EAE7DF;">
+                        <a href="https://sherpani.com/collections/crossbody" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+                          <img
+                            src="https://cdn.shopify.com/s/files/1/2463/8125/files/About_US_2026_1.png?v=1767829656"
+                            alt="Woman carrying a Sherpani travel bag on an outdoor journey"
+                            width="600"
+                            style="display:block; width:100%; max-width:600px; height:auto; border:0; outline:none; text-decoration:none;"
+                          />
+                        </a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="mobile-pad" align="center" style="padding:36px 40px 34px 40px; background-color:#EAE7DF; border-bottom:1px solid #D9D3C7;">
+                        <p style="margin:0 0 12px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.22em; color:#777B68; text-transform:uppercase;">
+                          WELCOME TO THE JOURNEY
+                        </p>
+                        <h1 class="mobile-hero-title" style="margin:0 0 14px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:34px; font-weight:500; line-height:40px; letter-spacing:0.04em; color:#292820; text-transform:uppercase;">
+                          CARRY YOUR WORLD DIFFERENTLY.
+                        </h1>
+                        <p style="margin:0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:15px; font-weight:400; line-height:24px; color:#777B68;">
+                          Designed for wherever life takes you.
+                        </p>
+                      </td>
+                    </tr>
+
+                    <!-- SECTION 3: PRODUCT COLLECTION -->
+                    <tr>
+                      <td class="mobile-pad" style="padding:38px 32px 18px 32px; background-color:#EAE7DF;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                          <tr>
+                            <td align="center" style="padding-bottom:26px;">
+                              <p style="margin:0 0 6px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.2em; color:#777B68; text-transform:uppercase;">
+                                CURATED ESSENTIALS
+                              </p>
+                              <h2 class="mobile-section-title" style="margin:0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:26px; font-weight:500; line-height:32px; letter-spacing:0.08em; color:#292820; text-transform:uppercase;">
+                                THE THREE PICKS
+                              </h2>
+                            </td>
+                          </tr>
+                        </table>
+
+                        <!-- Two Equal-Width Product Cards Side by Side on Desktop -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; border-collapse:collapse;">
+                          <tr>
+                            <!-- PRODUCT 1: MINA -->
+                            <td class="mobile-stack mobile-stack-gap" width="258" valign="top" style="width:258px; vertical-align:top;">
+                              <table role="presentation" class="email-product-card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background-color:#EAE7DF; border:1px solid #D9D3C7; border-collapse:collapse;">
+                                <tr>
+                                  <td class="email-card-img-wrap" style="padding:0; background-color:#D9D3C7; overflow:hidden;">
+                                    <a href="https://sherpani.com/products/mina-medium-crossbody-bag-chromatic-black" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+                                      <img
+                                        src="https://sherpani.com/cdn/shop/files/crossbody-mina-chromatic-essentials-interior.webp?v=1783590456"
+                                        alt="Sherpani Mina Medium Crossbody Bag in Chromatic Black"
+                                        width="256"
+                                        style="display:block; width:100%; height:260px; object-fit:cover; border:0; outline:none; text-decoration:none;"
+                                      />
+                                    </a>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td align="center" style="padding:20px 18px 22px 18px; background-color:#EAE7DF;">
+                                    <p style="margin:0 0 6px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.16em; color:#777B68; text-transform:uppercase;">
+                                      PICK 01 &middot; CROSSBODY
+                                    </p>
+                                    <h3 style="margin:0 0 6px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:22px; font-weight:600; line-height:26px; letter-spacing:0.08em; color:#292820; text-transform:uppercase;">
+                                      MINA
+                                    </h3>
+                                    <p style="margin:0 0 12px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:13px; line-height:20px; color:#777B68;">
+                                      Small bag. Big-day energy.
+                                    </p>
+                                    <p style="margin:0 0 18px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:15px; font-weight:600; line-height:20px; color:#292820;">
+                                      $75
+                                    </p>
+                                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; border-collapse:collapse;">
+                                      <tr>
+                                        <td align="center" style="background-color:#292820;">
+                                          <a
+                                            href="https://sherpani.com/products/mina-medium-crossbody-bag-chromatic-black"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="email-cta-btn mobile-cta-full"
+                                            style="display:inline-block; background-color:#292820; color:#EAE7DF; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; padding:13px 26px; border:1px solid #292820;"
+                                          >
+                                            SHOP MINA
+                                          </a>
+                                        </td>
+                                      </tr>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+
+                            <!-- 20px Desktop Gutter -->
+                            <td class="mobile-gutter-hide" width="20" style="width:20px; font-size:1px; line-height:1px;">&nbsp;</td>
+
+                            <!-- PRODUCT 2: SOLEIL AT -->
+                            <td class="mobile-stack" width="258" valign="top" style="width:258px; vertical-align:top;">
+                              <table role="presentation" class="email-product-card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background-color:#EAE7DF; border:1px solid #D9D3C7; border-collapse:collapse;">
+                                <tr>
+                                  <td class="email-card-img-wrap" style="padding:0; background-color:#D9D3C7; overflow:hidden;">
+                                    <a href="https://sherpani.com/products/soleil-at-3" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+                                      <img
+                                        src="https://sherpani.com/cdn/shop/files/backpack-soleil-straw-anti-theft-side.jpg?v=1773382450"
+                                        alt="Sherpani Soleil AT 3-in-1 Convertible Anti-Theft Travel Bag"
+                                        width="256"
+                                        style="display:block; width:100%; height:260px; object-fit:cover; border:0; outline:none; text-decoration:none;"
+                                      />
+                                    </a>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td align="center" style="padding:20px 18px 22px 18px; background-color:#EAE7DF;">
+                                    <p style="margin:0 0 6px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.16em; color:#777B68; text-transform:uppercase;">
+                                      PICK 02 &middot; 3-IN-1 CARRY
+                                    </p>
+                                    <h3 style="margin:0 0 6px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:22px; font-weight:600; line-height:26px; letter-spacing:0.08em; color:#292820; text-transform:uppercase;">
+                                      SOLEIL AT
+                                    </h3>
+                                    <p style="margin:0 0 12px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:13px; line-height:20px; color:#777B68;">
+                                      Freedom in every carry.
+                                    </p>
+                                    <p style="margin:0 0 18px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:15px; font-weight:600; line-height:20px; color:#292820;">
+                                      $145
+                                    </p>
+                                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; border-collapse:collapse;">
+                                      <tr>
+                                        <td align="center" style="background-color:#292820;">
+                                          <a
+                                            href="https://sherpani.com/products/soleil-at-3"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="email-cta-btn mobile-cta-full"
+                                            style="display:inline-block; background-color:#292820; color:#EAE7DF; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; padding:13px 26px; border:1px solid #292820;"
+                                          >
+                                            SHOP SOLEIL AT
+                                          </a>
+                                        </td>
+                                      </tr>
+                                    </table>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- SECTION 4: FEATURED PRODUCT (JETSETTER TOTE) -->
+                    <tr>
+                      <td class="mobile-pad" style="padding:20px 32px 40px 32px; background-color:#EAE7DF;">
+                        <table role="presentation" class="email-product-card" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; background-color:#D9D3C7; border:1px solid #C8C1B3; border-collapse:collapse;">
+                          <tr>
+                            <td class="email-card-img-wrap" style="padding:0; background-color:#D9D3C7; overflow:hidden;">
+                              <a href="https://sherpani.com/products/jetsetter-tote-travel-tote-bag-dune-grey" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">
+                                <img
+                                  src="https://sherpani.com/cdn/shop/files/tote-jetsetter-dune-essentials-onmodel.webp?v=1783589621"
+                                  alt="Sherpani Jetsetter Tote Travel Laptop Tote Bag"
+                                  width="536"
+                                  style="display:block; width:100%; max-width:536px; height:320px; object-fit:cover; object-position:center 25%; border:0; outline:none; text-decoration:none;"
+                                />
+                              </a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td align="center" style="padding:28px 28px 30px 28px; background-color:#EAE7DF;">
+                              <p style="margin:0 0 6px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.2em; color:#777B68; text-transform:uppercase;">
+                                PICK 03 &middot; FEATURED CARRY
+                              </p>
+                              <h3 class="mobile-section-title" style="margin:0 0 8px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:26px; font-weight:600; line-height:32px; letter-spacing:0.08em; color:#292820; text-transform:uppercase;">
+                                JETSETTER TOTE
+                              </h3>
+                              <p style="margin:0 0 12px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; line-height:22px; color:#777B68;">
+                                Make room for more adventures.
+                              </p>
+                              <p style="margin:0 0 20px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:16px; font-weight:600; line-height:22px; color:#292820;">
+                                $100
+                              </p>
+                              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; border-collapse:collapse;">
+                                <tr>
+                                  <td align="center" style="background-color:#292820;">
+                                    <a
+                                      href="https://sherpani.com/products/jetsetter-tote-travel-tote-bag-dune-grey"
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      class="email-cta-btn mobile-cta-full"
+                                      style="display:inline-block; background-color:#292820; color:#EAE7DF; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; padding:14px 30px; border:1px solid #292820;"
+                                    >
+                                      SHOP JETSETTER TOTE
+                                    </a>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- SECTION 5: FINAL CTA -->
+                    <tr>
+                      <td class="mobile-pad" align="center" style="padding:44px 36px; background-color:#292820;">
+                        <p style="margin:0 0 10px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:0.22em; color:#D9D3C7; text-transform:uppercase;">
+                          SHERPANI COLLECTION
+                        </p>
+                        <h2 class="mobile-section-title" style="margin:0 0 12px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:30px; font-weight:500; line-height:36px; letter-spacing:0.06em; color:#EAE7DF; text-transform:uppercase;">
+                          YOUR JOURNEY. YOUR WAY.
+                        </h2>
+                        <p style="margin:0 0 26px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:14px; line-height:22px; color:#D9D3C7;">
+                          Find the bag that moves with you.
+                        </p>
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; border-collapse:collapse;">
+                          <tr>
+                            <td align="center" style="background-color:#EAE7DF;">
+                              <a
+                                href="https://sherpani.com/collections/crossbody"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="email-cta-btn email-cta-btn--light mobile-cta-full"
+                                style="display:inline-block; background-color:#EAE7DF; color:#292820; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; padding:15px 32px; border:1px solid #EAE7DF;"
+                              >
+                                EXPLORE ALL SHERPANI BAGS
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+
+                    <!-- SECTION 6: FOOTER -->
+                    <tr>
+                      <td class="mobile-pad" align="center" style="padding:32px 32px 34px 32px; background-color:#D9D3C7; border-top:1px solid #C8C1B3;">
+                        <p style="margin:0 0 6px 0; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:20px; font-weight:600; letter-spacing:0.22em; color:#292820; text-transform:uppercase;">
+                          SHERPANI
+                        </p>
+                        <p style="margin:0 0 18px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; letter-spacing:0.12em; color:#777B68; text-transform:uppercase;">
+                          BOULDER, COLORADO &middot; CRAFTED FOR LIFE IN MOTION
+                        </p>
+
+                        <!-- Social Media Links -->
+                        <p style="margin:0 0 18px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; line-height:22px; color:#777B68;">
+                          <a href="https://www.instagram.com/sherpani/" target="_blank" rel="noopener noreferrer" class="email-footer-link" style="color:#292820; text-decoration:none;">Instagram</a>
+                          &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                          <a href="https://www.facebook.com/SherpaniBags/" target="_blank" rel="noopener noreferrer" class="email-footer-link" style="color:#292820; text-decoration:none;">Facebook</a>
+                          &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                          <a href="https://www.pinterest.com/sherpani/" target="_blank" rel="noopener noreferrer" class="email-footer-link" style="color:#292820; text-decoration:none;">Pinterest</a>
+                          &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                          <a href="https://www.tiktok.com/@sherpani" target="_blank" rel="noopener noreferrer" class="email-footer-link" style="color:#292820; text-decoration:none;">TikTok</a>
+                        </p>
+
+                        <!-- Small Footer Text & Unsubscribe Placeholder -->
+                        <p style="margin:0 0 8px 0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; line-height:18px; color:#777B68;">
+                          You are receiving this email because you subscribed to The Adventure Edit from Sherpani.
+                        </p>
+                        <p style="margin:0; font-family:'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:11px; line-height:18px; color:#777B68;">
+                          &copy; 2026 Sherpani. All rights reserved. &nbsp;|&nbsp;
+                          <a href="#unsubscribe" onclick="return false;" class="email-footer-link" style="color:#292820; text-decoration:underline;">Unsubscribe</a>
+                          &nbsp;&middot;&nbsp;
+                          <a href="https://sherpani.com" target="_blank" rel="noopener noreferrer" class="email-footer-link" style="color:#292820; text-decoration:underline;">View Online</a>
+                        </p>
+                      </td>
+                    </tr>
+
+                  </table>
+                  <!-- /600px Email Container Table -->
+                </td>
+              </tr>
+            </table>
+            <!-- /Outer Email Wrapper Table -->
+          </div>
+          <!-- /#email-root -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btnDesktop = document.getElementById('btn-desktop');
+      const btnMobile = document.getElementById('btn-mobile');
+      const btnCopyHtml = document.getElementById('btn-copy-html');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const emailViewport = document.getElementById('email-viewport');
+      const viewportBadge = document.getElementById('viewport-badge');
+      const emailRoot = document.getElementById('email-root');
+
+      function setViewportMode(mode) {
+        const isMobile = mode === 'mobile';
+        emailViewport.classList.toggle('is-mobile', isMobile);
+
+        btnDesktop.classList.toggle('is-active', !isMobile);
+        btnDesktop.setAttribute('aria-pressed', String(!isMobile));
+
+        btnMobile.classList.toggle('is-active', isMobile);
+        btnMobile.setAttribute('aria-pressed', String(isMobile));
+
+        viewportBadge.textContent = isMobile ? '375px Mobile View' : '600px Desktop View';
+      }
+
+      btnDesktop.addEventListener('click', function () {
+        setViewportMode('desktop');
+      });
+
+      btnMobile.addEventListener('click', function () {
+        setViewportMode('mobile');
+      });
+
+      function buildStandaloneEmailHtml() {
+        const cleanBody = emailRoot.innerHTML.trim();
+        return [
+          '<!DOCTYPE html>',
+          '<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">',
+          '<head>',
+          '  <meta charset="UTF-8">',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0">',
+          '  <meta http-equiv="X-UA-Compatible" content="IE=edge">',
+          '  <meta name="x-apple-disable-message-reformatting">',
+          '  <title>SHERPANI — The Adventure Edit · 01</title>',
+          '  <!--[if mso]>',
+          '  <noscript>',
+          '    <xml>',
+          '      <o:OfficeDocumentSettings>',
+          '        <o:AllowPNG/>',
+          '        <o:PixelsPerInch>96</o:PixelsPerInch>',
+          '      </o:OfficeDocumentSettings>',
+          '    </xml>',
+          '  </noscript>',
+          '  <![endif]-->',
+          '  <style type="text/css">',
+          '    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap");',
+          '    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }',
+          '    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }',
+          '    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }',
+          '    body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #D9D3C7; }',
+          '    @media only screen and (max-width: 620px) {',
+          '      .email-container { width: 100% !important; max-width: 100% !important; }',
+          '      .mobile-stack { display: block !important; width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }',
+          '      .mobile-stack-gap { padding-bottom: 20px !important; }',
+          '      .mobile-gutter-hide { display: none !important; width: 0 !important; height: 0 !important; }',
+          '      .mobile-pad { padding-left: 20px !important; padding-right: 20px !important; }',
+          '      .mobile-header-cell { display: block !important; width: 100% !important; text-align: center !important; padding-bottom: 6px !important; }',
+          '      .mobile-hero-title { font-size: 28px !important; line-height: 34px !important; }',
+          '      .mobile-section-title { font-size: 22px !important; line-height: 28px !important; }',
+          '      .mobile-cta-full { display: block !important; width: 100% !important; text-align: center !important; box-sizing: border-box !important; }',
+          '    }',
+          '  </style>',
+          '</head>',
+          '<body style="margin:0; padding:0; background-color:#D9D3C7;">',
+          cleanBody,
+          '</body>',
+          '</html>'
+        ].join('\n');
+      }
+
+      function showCopiedState() {
+        btnCopyHtml.classList.add('is-copied');
+        copyBtnLabel.textContent = 'Copied HTML!';
+        window.setTimeout(function () {
+          btnCopyHtml.classList.remove('is-copied');
+          copyBtnLabel.textContent = 'Copy HTML';
+        }, 2200);
+      }
+
+      btnCopyHtml.addEventListener('click', function () {
+        const htmlOutput = buildStandaloneEmailHtml();
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(htmlOutput).then(showCopiedState).catch(function () {
+            fallbackCopy(htmlOutput);
+          });
+        } else {
+          fallbackCopy(htmlOutput);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showCopiedState();
+        } catch (err) {
+          copyBtnLabel.textContent = 'Copy Failed';
+        }
+        document.body.removeChild(textarea);
+      }
+    })();
+  </script>
+</body>
+</html>
